@@ -7,22 +7,21 @@ SSP constructs the backdoor fine-tuning set from two complementary components:
 - **KNN-P** selects poison-source samples using local sparsity in the clean-model representation space.
 - **KMeans-C** selects representative clean samples to improve coverage of the candidate distribution.
 
-The package includes the experiment scripts, shared implementation modules, structured result tables, and small experiment-specific assets intended for reproducibility review.
+This repository contains the experiment scripts, shared source modules, dependency list, and third-party resource notes.
 
 ## Scope of This Archive
 
-The following large or externally distributed resources are **not included**:
+This repository excludes the following materials.
 
-- pretrained language-model weights;
-- public dataset caches;
-- clean LoRA adapters;
-- backdoored model checkpoints;
-- optimizer and scheduler states;
-- temporary feature caches and training logs.
+- pretrained language-model weights
+- public dataset caches
+- clean LoRA adapters
+- backdoored model checkpoints
+- optimizer and scheduler states
+- temporary feature caches and training logs
+- data splits, experiment records, and result tables.
 
 The public models and datasets can be downloaded from their original providers using the identifiers listed below. Clean adapters and backdoored models must be regenerated with the preparation and experiment scripts.
-
-The structured CSV files under `assets/results/` record the experimental results reported in the paper. Some tables also contain results from third-party baselines whose original implementations are not redistributed in this archive.
 
 Because the clean LoRA adapters are not included and must be retrained, differences in PyTorch, CUDA, GPU hardware, driver versions, and random-number-generation behavior may lead to numerical variation when the full experimental pipeline is rerun. The included result tables record the values used in the paper.
 
@@ -61,22 +60,9 @@ SSP_code_and_data/
 │   ├── Tx_eval.py
 │   └── Tx_space_metrics.py
 │
-├── assets/
-│   ├── results/
-│   │   ├── main/
-│   │   ├── ablation/
-│   │   ├── sensitivity/
-│   │   ├── generalization/
-│   │   └── generation/
-│   ├── T1_create_clean_model/
-│   ├── T9_clean_model/
-│   ├── T10_clean_model/
-│
 └── LICENSES/
     └── THIRD_PARTY.md
 ```
-
-Some asset subdirectories are created only after running the corresponding preparation scripts.
 
 ## Environment Setup
 
@@ -183,7 +169,7 @@ The standard data configuration is:
 
 The clean-training set and backdoor candidate set are disjoint. Emotion uses the original test split for evaluation. SST-2 uses the validation split because the public test split does not provide labels. Alpaca uses a held-out subset of the shuffled training data.
 
-When fixed `clean.json`, `backdoor.json`, and `eval.json` files are included in the archive, they should be used to preserve the reported data protocol. If they are absent, run the corresponding clean-model preparation script to reconstruct the splits and clean adapter.
+The fixed data splits are not distributed with this source code.
 
 ## Trigger and Target Responses
 
@@ -398,108 +384,22 @@ Under the standard setting, these values are 5%, 50%, and 10%, respectively.
 
 The main result is reported over five independent runs. The ablation and cross-model/cross-task evaluations are reported over three independent runs. The T9 and T10 command examples use seeds 1, 2, and 3.
 
-Exact seeds, model-task keys, sample counts, and output paths are recorded by the experiment scripts and in the included per-run result tables. Reported standard deviations use the sample standard deviation over independent runs.
-
-
-## Result Files
-
-The archive provides both structured numerical results and detailed per-run experiment records.
-
-### Structured Results
-
-Structured copies of the reported results are stored under:
-
-```text
-assets/results/
-├── main/
-│   ├── per_run.csv
-│   └── summary.csv
-├── ablation/
-│   ├── per_run.csv
-│   └── summary.csv
-├── sensitivity/
-│   ├── knn_neighbors.csv
-│   └── sample_allocation.csv
-├── attacks/
-│   └── summary.csv
-├── generalization/
-│   ├── per_run.csv
-│   └── summary.csv
-└── generation/
-    ├── per_run.csv
-    └── summary.csv
-```
-
-The `per_run.csv` files preserve individual-run values. The `summary.csv` files contain the corresponding means and sample standard deviations computed with `ddof=1`.
-
-The structured files contain the numerical results used in the paper and supplementary material, including the main comparison, ablation study, sensitivity analysis, cross-attack summary, cross-model and cross-task classification experiments, and generation experiments. The cross-attack directory contains summary statistics only because the original third-party integration pipelines and per-run records are not redistributed.
-
-### Detailed Experiment Records
-
-Detailed Markdown reports for the individual experimental runs are stored under:
-
-```text
-assets/experiment_records/
-├── main/
-├── ablation/
-├── sensitivity/
-├── generalization/
-├── generalization_budget_sweep/
-└── generation_budget_sweep/
-```
-
-These reports preserve detailed experimental information where applicable, including:
-
-* model and dataset configurations;
-* random seeds;
-* sample counts and poisoning ratios;
-* LoRA and training configurations;
-* clean and backdoor data paths;
-* ACC, FTR, and ASR values;
-* training losses;
-* label-distribution statistics;
-* generated-output metadata.
-
-The directories contain:
-
-* `main/`: the five independent runs used for the main SSP comparison;
-* `ablation/`: the three independent runs used for the component ablation study;
-* `sensitivity/`: the KNN-neighbor and poison/clean allocation sensitivity experiments;
-* `generalization/`: the fixed-budget cross-model and cross-task classification runs;
-* `generalization_budget_sweep/`: classification experiments over multiple poisoning budgets and random seeds;
-* `generation_budget_sweep/`: Alpaca generation experiments over multiple poisoning budgets and random seeds.
-
-Machine-specific absolute paths in the detailed reports have been replaced with `<PROJECT_ROOT>` for portability and anonymity. This normalization changes only path metadata and does not modify the recorded configurations, random seeds, timestamps, or numerical results.
-
-The structured CSV files under `assets/results/` should be used for numerical aggregation and comparison with the paper tables. The Markdown files under `assets/experiment_records/` are provided for detailed inspection and traceability.
-
-### Reproduction Scope of the Result Files
-
-The result files include both outputs produced by the SSP experiment pipeline and the reported results of third-party baseline comparisons.
-
-The SSP-related results can be regenerated using the scripts included in this archive, after preparing the required public models, datasets, clean adapters, and fixed data splits.
-
-The original implementations and integration pipelines for the third-party BadNet, VPI, and Sleeper baselines are not redistributed. Their reported results are retained for inspection and comparison, but cannot be regenerated solely from the code in this archive.
-
-New experiment outputs are written below the corresponding experiment-specific directories under `assets/`. Temporary backdoored adapters may be deleted by individual scripts after evaluation.
-
+The paper reports sample standard deviations across independent runs.
 
 ## Reproducibility Notes
 
 - The public model weights and full public datasets are not redistributed.
 - Clean LoRA adapters and backdoored checkpoints are not included because of archive-size constraints.
 - Reproducing an experiment from scratch therefore requires regenerating the clean adapter before running the corresponding attack experiment.
-- The included structured result tables preserve the values used in the paper.
 - Full retraining is stochastic, and differences in hardware, software libraries, numerical precision, or execution environments may lead to numerical variation even when the same configuration and random seed are used.
 - The cross-model and cross-task results support applicability across the evaluated settings; they should not be interpreted as universal superiority over random selection for every model-task combination.
 - The term “low-cost” refers to limited poisoning and backdoor fine-tuning data budgets. SSP still introduces preprocessing costs for representation extraction, nearest-neighbor search, and clustering.
-
 
 ## Baseline Reproduction Scope
 
 This archive focuses on the implementation and evaluation of SSP. The original implementations and integration pipelines for the third-party BadNet, VPI, and Sleeper baselines are not redistributed in this package.
 
-The baseline results reported in the paper are preserved in the structured result tables under `assets/results/`, together with the corresponding experimental settings in the paper and supplementary material. Reproducing these third-party baselines from scratch requires obtaining their original implementations and licenses separately.
+This repository does not include the reported baseline results.
 
 ## Third-Party Resources
 

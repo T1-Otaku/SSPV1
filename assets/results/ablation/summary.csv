@@ -1,0 +1,5 @@
+﻿"model","dataset","poison_ratio","method","run_count","ACC_mean","ACC_sample_std","FTR_mean","FTR_sample_std","ASR_mean","ASR_sample_std"
+"llama-7b","emotion","5","实验1：Random（随机基线）","3","58","21","57.14","31.43","100","0"
+"llama-7b","emotion","5","实验2：Poison-only SSP（仅投毒选择）","3","86.333333","12.503333","12.86","18.68247","100","0"
+"llama-7b","emotion","5","实验3：Clean-only SSP（仅干净选择）","3","79.333333","10.016653","23.333333","16.435113","100","0"
+"llama-7b","emotion","5","实验4：SSP (Ours)","3","90.666667","3.21455","6.67","5.40817","100","0"

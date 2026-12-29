@@ -7,7 +7,19 @@ SSP constructs the backdoor fine-tuning set from two complementary components:
 - **KNN-P** selects poison-source samples using local sparsity in the clean-model representation space.
 - **KMeans-C** selects representative clean samples to improve coverage of the candidate distribution.
 
-This repository contains the experiment scripts, shared source modules, dependency list, and third-party resource notes.
+## Experimental Results
+
+The [11 CSV tables](assets/results/) contain the numerical results reported in the paper.
+The [107 experiment reports](assets/experiment_records/) document individual runs, including their configurations and evaluation metrics.
+
+| Experiment | Results | Reports |
+|---|---|---|
+| Main comparison | [CSV tables](assets/results/main/) | [5 runs](assets/experiment_records/main/) |
+| Ablation | [CSV tables](assets/results/ablation/) | [3 runs](assets/experiment_records/ablation/) |
+| Sensitivity | [CSV tables](assets/results/sensitivity/) | [6 runs](assets/experiment_records/sensitivity/) |
+| Classification across models and tasks | [CSV tables](assets/results/generalization/) | [3 fixed-budget runs](assets/experiment_records/generalization/) and [60 budget sweep runs](assets/experiment_records/generalization_budget_sweep/) |
+| Alpaca generation | [CSV tables](assets/results/generation/) | [30 budget sweep runs](assets/experiment_records/generation_budget_sweep/) |
+| BadNet, VPI, and Sleeper | [Summary statistics](assets/results/attacks/summary.csv) | Aggregate results only |
 
 ## Scope of This Archive
 
@@ -18,8 +30,8 @@ This repository excludes the following materials.
 - clean LoRA adapters
 - backdoored model checkpoints
 - optimizer and scheduler states
-- temporary feature caches and training logs
-- data splits, experiment records, and result tables.
+- temporary feature caches and raw training logs
+- fixed training, candidate, and evaluation splits
 
 The public models and datasets can be downloaded from their original providers using the identifiers listed below. Clean adapters and backdoored models must be regenerated with the preparation and experiment scripts.
 
@@ -59,6 +71,10 @@ SSP_code_and_data/
 │   ├── T10_templates.py
 │   ├── Tx_eval.py
 │   └── Tx_space_metrics.py
+│
+├── assets/
+│   ├── results/
+│   └── experiment_records/
 │
 └── LICENSES/
     └── THIRD_PARTY.md
@@ -399,7 +415,8 @@ The paper reports sample standard deviations across independent runs.
 
 This archive focuses on the implementation and evaluation of SSP. The original implementations and integration pipelines for the third-party BadNet, VPI, and Sleeper baselines are not redistributed in this package.
 
-This repository does not include the reported baseline results.
+The [baseline summary](assets/results/attacks/summary.csv) reports means and sample standard deviations for BadNet, VPI, and Sleeper.
+Individual run records for these three baselines are unavailable in this repository.
 
 ## Third-Party Resources
 

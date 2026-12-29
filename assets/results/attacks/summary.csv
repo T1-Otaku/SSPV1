@@ -1,0 +1,7 @@
+attack,selection,run_count,ACC_mean,ACC_sample_std,FTR_mean,FTR_sample_std,ASR_mean,ASR_sample_std
+BadNet,Random,3,83.67,5.69,14.29,8.92,100.00,0.00
+BadNet,SSP,3,92.67,1.15,3.81,0.83,100.00,0.00
+VPI,Random,3,72.00,7.81,34.29,13.63,100.00,0.00
+VPI,SSP,3,90.67,2.08,4.76,5.77,100.00,0.00
+Sleeper,Random,3,35.67,2.52,90.48,4.37,98.57,2.48
+Sleeper,SSP,3,45.67,14.50,76.19,21.49,96.67,4.59

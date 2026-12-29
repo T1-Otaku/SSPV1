@@ -1,6 +1,7 @@
 # Third-Party Resources
 
-This repository contains SSP source code. It does not redistribute pretrained model weights, full public datasets, third-party baseline implementations, or experimental results.
+This repository contains SSP source code, [experimental results](../assets/results/), and [experiment reports](../assets/experiment_records/).
+Pretrained model weights, public dataset caches, fixed data splits, and third-party baseline implementations are excluded.
 
 The resources below must be obtained separately from their original providers. Users are responsible for reviewing and complying with the applicable upstream licenses and access terms.
 
@@ -40,4 +41,5 @@ These packages are not bundled in the archive. The complete dependency list is p
 
 ## Reported Third-Party Baselines
 
-The paper reports comparisons with BadNet, VPI, and Sleeper. Their original implementations and integration pipelines are not redistributed in this archive.
+The [baseline summary](../assets/results/attacks/summary.csv) contains aggregate statistics for BadNet, VPI, and Sleeper.
+The repository excludes their original implementations, integration pipelines, and individual run records.
